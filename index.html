@@ -90,12 +90,12 @@ header{background:var(--band);color:#fff}
 footer{color:var(--muted);font-size:14px}
 </style>
 <footer class="band" style="padding-top:0">
-  <div class="wrap">“Open PDF” shows the file in a new tab. “Save Word” gives you a copy you can type into, including the notes tables in each handout.</div>
+  <div class="wrap">“Open PDF” shows the file in a new tab; “Save PDF” keeps a copy on your device.</div>
 </footer>
 
 <script>
 {
-const F = "files/";
+const F = "";
 const SECTIONS = [
   { title: "Before you start: the two tools", lead: "You need a laptop with a browser. Gemini Notebook needs a Google account; Perplexity works without signing in.",
     rows: [
@@ -125,8 +125,7 @@ const SECTIONS = [
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fileActs = (f, r) => `
   <a class="btn" href="${F}${f}.pdf" target="_blank" rel="noopener">Open PDF</a>
-  <a class="btn alt" href="${F}${f}.pdf" download>Save PDF</a>${r.word === false ? "" : `
-  <a class="btn alt" href="${F}${f}.docx" download>Save Word</a>`}`;
+  <a class="btn alt" href="${F}${f}.pdf" download>Save PDF</a>`;
 const linkActs = ls => ls.map(([l, u], i) => `<a class="btn${i ? " alt" : ""}" href="${u}" target="_blank" rel="noopener">${esc(l)}</a>`).join("");
 document.getElementById("list").innerHTML = SECTIONS.map((s, i) => `
   <section class="sec"><div class="num">${i + 1}</div><div>
