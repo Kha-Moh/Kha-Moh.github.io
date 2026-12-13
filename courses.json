@@ -1,0 +1,7 @@
+[
+  {"id": "intro-ai", "title": "Introduction to AI", "level": "Level 1"},
+  {"id": "ai-leaders", "title": "Introduction to AI for Leaders", "level": "Level 1"},
+  {"id": "prompt-engineering", "title": "Introduction to Prompt Engineering", "level": "Level 2"},
+  {"id": "ai-python", "title": "AI using Python for Healthcare Professionals", "level": "Level 2"},
+  {"id": "ai-agents", "title": "Introduction to AI Agents", "level": "Level 3"}
+]

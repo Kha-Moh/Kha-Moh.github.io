@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · Course materials</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1724);--ink:light-dark(#1d2733,#e6edf5);--muted:light-dark(#5b6b7d,#9fb0c3);
+--blue:light-dark(#0070C0,#5aa9ea);--band:light-dark(#0070C0,#0b3a63);--card:light-dark(#EAF2FB,#14263a);--line:light-dark(#d5e3f2,#24394f);
+--green:light-dark(#2E7D32,#7bc67f);--greenbg:light-dark(#E8F5E9,#16301a);--grey:light-dark(#666666,#a9b4c0);--greybg:light-dark(#F1F3F5,#1b2632)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Calibri,Carlito,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+header{background:var(--band);color:#fff}
+h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.1;font-weight:800}
+header p{margin:10px 0 0;color:#e6f1fb;font-size:17px;max-width:36em}
+h2{font-size:15px;color:var(--muted);margin:26px 0 10px;font-weight:700}
+.card{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--card);border-radius:10px;padding:14px 18px;margin-bottom:10px;text-decoration:none;color:inherit;min-height:64px}
+.card .t{flex:1 1 260px;font-weight:700;font-size:18px}
+.card .t small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.pill{border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.open{background:var(--greenbg);color:var(--green)}
+.closed{background:var(--greybg);color:var(--grey)}
+a.card:hover{outline:2px solid var(--blue)}
+a.card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+footer{color:var(--muted);font-size:14px}
+a{color:var(--blue)}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>{{TITLE}}</h1>
+  <p>The course materials are closed.</p>
+</div></header>
+<main class="band"><div class="wrap">
+  <p style="font-size:18px;max-width:36em">The materials open during the course session. If you are attending today and cannot see them, please tell your trainer.</p>
+  <p><a href="../" style="font-weight:700">← All courses</a></p>
+</div></main>
+</body>
+</html>
