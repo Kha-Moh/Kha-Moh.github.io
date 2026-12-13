@@ -1,0 +1,56 @@
+# Your buttons: Actions tab > "Course access" > Run workflow.
+name: Course access
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do
+        type: choice
+        options:
+          - Open course
+          - Close course
+          - Close all courses
+        default: Open course
+      course:
+        description: Which course (not needed for Close all courses)
+        type: choice
+        options:
+          - intro-ai
+          - ai-leaders
+          - prompt-engineering
+          - ai-python
+          - ai-agents
+      days:
+        description: "Days to stay open (Open course only). It closes at 16:00 Riyadh time on the last day."
+        type: choice
+        options: ["1", "2", "3", "4", "5"]
+        default: "1"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: course-access
+  cancel-in-progress: false
+
+jobs:
+  # GitHub switches off timed workflows after 60 days without activity in a public repository.
+  # Switch the automatic close back on every time a course is opened.
+  keep-automatic-close-on:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable auto-close.yml --repo "${{ github.repository }}" || true
+
+  publish:
+    needs: keep-automatic-close-on
+    uses: ./.github/workflows/publish.yml
+    with:
+      action: ${{ inputs.action }}
+      course: ${{ inputs.course }}
+      days: ${{ inputs.days }}
+    secrets: inherit
